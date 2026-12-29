@@ -1,1 +1,21 @@
+name: Inspect Task Box Project
 
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Task_Box_Android_Project.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Inspect ZIP contents
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          unzip -l Task_Box_Android_Project.zip
