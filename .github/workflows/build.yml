@@ -1,21 +1,32 @@
-name: Inspect Task Box Project
+name: Build Task Box APK
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'Task_Box_Android_Project.zip'
-      - '.github/workflows/build.yml'
 
 jobs:
-  inspect:
+  build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Download repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Inspect ZIP contents
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build APK
         run: |
-          sudo apt-get update
-          sudo apt-get install -y unzip
-          unzip -l Task_Box_Android_Project.zip
+          cd TaskBoxAndroid
+          gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Task-Box-APK
+          path: TaskBoxAndroid/app/build/outputs/apk/debug/*.apk
